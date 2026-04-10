@@ -1,0 +1,364 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+/* 原有的封面页面样式 */
+.cover-container {
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: center;
+    padding-top: 100px;
+}
+
+.cover-container h1 {
+    font-size: 36px;
+    color: white;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.cover-container p {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.cover-container button {
+    padding: 15px 40px;
+    font-size: 18px;
+    background: white;
+    color: #667eea;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.cover-container button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* 原有的问题页面样式 */
+.question-page {
+    max-width: 400px;
+    margin: 0 auto;
+    display: none;
+}
+
+.question-container {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.question-header h2 {
+    font-size: 18px;
+    color: #667eea;
+}
+
+.question-progress {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.progress-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #bdc3c7;
+    margin: 0 5px;
+}
+
+.progress-dot.active {
+    background-color: #3498db;
+}
+
+.question-content {
+    margin-bottom: 20px;
+}
+
+.question-content h3 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.option-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.option-item {
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 16px;
+}
+
+.option-item:hover {
+    border-color: #667eea;
+    background: #f8f9ff;
+}
+
+.option-item.selected {
+    border-color: #667eea;
+    background: #667eea;
+    color: white;
+}
+
+.question-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.question-footer button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.question-footer button:first-child {
+    background: #f0f0f0;
+    color: #666;
+}
+
+.question-footer button:last-child {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.question-footer button:hover {
+    transform: translateY(-2px);
+}
+
+.question-footer button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 新的结果页面样式 */
+.container {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.result-page {
+    display: none;
+}
+
+.result-container {
+    text-align: center;
+}
+
+/* 新的卡片设计 */
+.card {
+    background: white;
+    border-radius: 35px;
+    padding: 40px 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.06);
+    border: 2px solid rgba(0, 0, 0, 0.04);
+    text-align: center;
+}
+
+/* 第一个卡片 - 人格类型展示 */
+.personality-card {
+    background: linear-gradient(135deg, #f0f9f4 0%, #e8f5e9 100%);
+    padding: 50px 25px;
+}
+
+.personality-title {
+    font-size: 32px;
+    color: #757575;
+    margin-bottom: 20px;
+}
+
+.personality-name {
+    font-size: 56px;
+    font-weight: bold;
+    color: #424242;
+    margin-bottom: 10px;
+    line-height: 1.1;
+}
+
+.personality-eng {
+    font-size: 48px;
+    font-weight: bold;
+    color: #66bb6a;
+    margin-bottom: 30px;
+}
+
+.personality-icon {
+    font-size: 100px;
+    margin-bottom: 30px;
+}
+
+.personality-tagline {
+    font-size: 24px;
+    color: #9e9e9e;
+    line-height: 1.4;
+}
+
+/* 第二个卡片 - 主类型 */
+.type-card {
+    text-align: left;
+}
+
+.type-label {
+    font-size: 24px;
+    color: #9e9e9e;
+    margin-bottom: 15px;
+}
+
+.type-name {
+    font-size: 56px;
+    font-weight: bold;
+    color: #212121;
+    margin-bottom: 30px;
+}
+
+.match-info {
+    display: inline-block;
+    background: #e8f5e9;
+    padding: 15px 30px;
+    border-radius: 30px;
+    margin-bottom: 25px;
+}
+
+.match-text {
+    font-size: 22px;
+    font-weight: bold;
+    color: #66bb6a;
+}
+
+.type-desc {
+    font-size: 22px;
+    color: #9e9e9e;
+    line-height: 1.6;
+}
+
+/* 第三个卡片 - 能力值 */
+.abilities-card {
+    text-align: left;
+}
+
+.abilities-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.abilities-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.ability-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 15px 20px;
+}
+
+.ability-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+.ability-stars {
+    font-size: 20px;
+}
+
+/* 雷达图卡片 */
+.chart-card {
+    padding: 30px 20px;
+}
+
+.chart-card-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+.charts-wrapper {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    justify-content: center;
+}
+
+.chart-item {
+    background: #fafafa;
+    border-radius: 15px;
+    padding: 15px;
+    width: 45%;
+}
+
+.chart-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+canvas {
+    width: 100% !important;
+    height: 150px !important;
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+    .container {
+        max-width: 100%;
+    }
+    
+    .personality-name {
+        font-size: 48px;
+    }
+    
+    .personality-eng {
+        font-size: 40px;
+    }
+    
+    .type-name {
+        font-size: 48px;
+    }
+}
